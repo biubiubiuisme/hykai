@@ -6,12 +6,13 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>HYKAI · 医院方案与报告工具</title>
   <meta name="description" content="用于整理医院需求、测算预算并生成智慧病理建设方案和可行性报告。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d817c'/%3E%3Ctext x='32' y='45' font-family='PingFang SC,Microsoft YaHei,sans-serif' font-size='36' font-weight='700' fill='%23fff' text-anchor='middle'%3E华%3C/text%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('access-pending')</script>
-  <link rel="stylesheet" href="assets/access-control.css">
-  <script src="assets/access-control.js?v=20261019-performance" defer></script>
-  <link rel="stylesheet" href="assets/app.css?v=20261116-market299">
+  <link rel="stylesheet" href="assets/access-control.css?v=20261214-opt1">
+  <script src="assets/access-control.js?v=20261214-opt1" defer></script>
+  <link rel="stylesheet" href="assets/app.css?v=20261214-opt1">
   <style>.market-benchmark{margin-top:7px!important;padding:7px 9px;border-left:3px solid var(--brand2);background:#eef9f8;color:#456979!important;line-height:1.55}.market-benchmark b{display:inline;color:#087d84}</style>
-  <link rel="stylesheet" href="assets/report-upgrade.css?v=20261020-budgetfit">
+  <link rel="stylesheet" href="assets/report-upgrade.css?v=20261214-opt1">
 </head>
 <body>
   <header class="topbar no-print">
@@ -58,7 +59,7 @@
           <div><div class="eyebrow">先把医院情况填清楚</div><h1>医院基本信息</h1><p>这里填写的内容会直接用于方案、预算和可行性报告，不需要重复录入。</p></div>
           <div class="project-status"><span>当前项目进度</span><strong id="projectProgress">10%</strong><i><b id="projectProgressBar"></b></i></div>
         </div>
-        <div class="workflow-map no-print"><span class="active"><b>01</b>建档</span><span><b>02</b>诊断</span><span><b>03</b>推荐</span><span><b>04</b>预算</span><span><b>05</b>论证</span><span><b>06</b>输出</span></div>
+        <div class="workflow-map no-print"><button type="button" class="active" data-go="project"><b>01</b>建档</button><button type="button" data-go="assessment"><b>02</b>诊断</button><button type="button" data-go="recommendation"><b>03</b>推荐</button><button type="button" data-go="calculator"><b>04</b>预算</button><button type="button" data-go="value"><b>05</b>论证</button><button type="button" data-go="report"><b>06</b>输出</button></div>
         <div class="project-layout">
           <article class="form-card project-file-card">
             <div class="card-title"><div><span>PROJECT FILE</span><h2>医院与项目基本信息</h2></div><small>没有确认的数据请保留“待确认”</small></div>
@@ -112,7 +113,7 @@
           <div><div class="eyebrow">先把医院现状问清楚</div><h1>医院情况评估</h1><p>根据设备、系统、人员和业务量判断目前缺什么，评估结果会写进可行性报告。</p></div>
           <div class="assessment-progress"><span>需求诊断完成度</span><strong id="assessmentCompletion">0%</strong><i><b id="assessmentCompletionBar"></b></i></div>
         </div>
-        <div class="workflow-map no-print"><span><b>01</b>建档</span><span class="active"><b>02</b>诊断</span><span><b>03</b>推荐</span><span><b>04</b>预算</span><span><b>05</b>论证</span><span><b>06</b>输出</span></div>
+        <div class="workflow-map no-print"><button type="button" data-go="project"><b>01</b>建档</button><button type="button" class="active" data-go="assessment"><b>02</b>诊断</button><button type="button" data-go="recommendation"><b>03</b>推荐</button><button type="button" data-go="calculator"><b>04</b>预算</button><button type="button" data-go="value"><b>05</b>论证</button><button type="button" data-go="report"><b>06</b>输出</button></div>
 
         <div class="assessment-layout">
           <div class="assessment-main">
@@ -141,7 +142,7 @@
 
       <section class="view" id="view-recommendation">
         <div class="page-title"><div><div class="eyebrow">根据医院情况给出建议</div><h1>方案建议</h1><p>建议综合医院类型、切片量、院区数量、部署要求、现有基础和预算上限生成；允许小幅超预算，但默认不超过预算上限的110%。</p></div><div class="recommendation-lock"><span>确认状态</span><strong id="recommendationStatus">待确认</strong></div></div>
-        <div class="workflow-map no-print"><span><b>01</b>建档</span><span><b>02</b>诊断</span><span class="active"><b>03</b>推荐</span><span><b>04</b>预算</span><span><b>05</b>论证</span><span><b>06</b>输出</span></div>
+        <div class="workflow-map no-print"><button type="button" data-go="project"><b>01</b>建档</button><button type="button" data-go="assessment"><b>02</b>诊断</button><button type="button" class="active" data-go="recommendation"><b>03</b>推荐</button><button type="button" data-go="calculator"><b>04</b>预算</button><button type="button" data-go="value"><b>05</b>论证</button><button type="button" data-go="report"><b>06</b>输出</button></div>
         <div class="recommendation-layout">
           <article class="recommended-path">
             <div class="path-kicker">SUGGESTED PLAN</div>
@@ -166,7 +167,7 @@
           <div class="title-total"><span id="headerTotalLabel">当前组合报价</span><strong id="headerTotal">¥0</strong><small id="headerPending">含 0 项待确认</small></div>
         </div>
 
-        <div class="workflow-map no-print"><span><b>01</b>建档</span><span><b>02</b>诊断</span><span><b>03</b>推荐</span><span class="active"><b>04</b>预算</span><span><b>05</b>论证</span><span><b>06</b>输出</span></div>
+        <div class="workflow-map no-print"><button type="button" data-go="project"><b>01</b>建档</button><button type="button" data-go="assessment"><b>02</b>诊断</button><button type="button" data-go="recommendation"><b>03</b>推荐</button><button type="button" class="active" data-go="calculator"><b>04</b>预算</button><button type="button" data-go="value"><b>05</b>论证</button><button type="button" data-go="report"><b>06</b>输出</button></div>
 
         <div class="form-card">
           <div class="card-title"><div><span>STEP 1</span><h2>项目信息</h2></div><button class="text-btn" id="clearProject" type="button">清空重填</button></div>
@@ -249,7 +250,7 @@
 
       <section class="view" id="view-value">
         <div class="page-title"><div><div class="eyebrow">把数字和依据一起说清楚</div><h1>投入产出测算</h1><p>预算按已选配置计算。收益数据要注明来源，并提供保守、基准和积极三种测算结果。</p></div><div class="value-status"><span>当前测算方式</span><strong id="valueScenarioName">基准情景</strong></div></div>
-        <div class="workflow-map no-print"><span><b>01</b>建档</span><span><b>02</b>诊断</span><span><b>03</b>推荐</span><span><b>04</b>预算</span><span class="active"><b>05</b>论证</span><span><b>06</b>输出</span></div>
+        <div class="workflow-map no-print"><button type="button" data-go="project"><b>01</b>建档</button><button type="button" data-go="assessment"><b>02</b>诊断</button><button type="button" data-go="recommendation"><b>03</b>推荐</button><button type="button" data-go="calculator"><b>04</b>预算</button><button type="button" class="active" data-go="value"><b>05</b>论证</button><button type="button" data-go="report"><b>06</b>输出</button></div>
         <div class="value-layout">
           <div class="value-main">
             <article class="form-card">
@@ -283,7 +284,7 @@
       <section class="view" id="view-report">
         <div class="output-center no-print">
           <div class="page-title"><div><div class="eyebrow">把已填内容整理成院方材料</div><h1>生成院方材料</h1><p>方案、报价、效益测算和可行性报告使用同一份项目数据，修改配置或价格后会一起更新。</p></div><div class="output-readiness"><span>材料状态</span><strong id="outputReadiness">可以生成初稿</strong></div></div>
-          <div class="workflow-map"><span><b>01</b>建档</span><span><b>02</b>诊断</span><span><b>03</b>推荐</span><span><b>04</b>预算</span><span><b>05</b>论证</span><span class="active"><b>06</b>输出</span></div>
+          <div class="workflow-map"><button type="button" data-go="project"><b>01</b>建档</button><button type="button" data-go="assessment"><b>02</b>诊断</button><button type="button" data-go="recommendation"><b>03</b>推荐</button><button type="button" data-go="calculator"><b>04</b>预算</button><button type="button" data-go="value"><b>05</b>论证</button><button type="button" class="active" data-go="report"><b>06</b>输出</button></div>
           <div class="output-grid">
             <article><span>院方沟通</span><h2>医院整体建设方案</h2><p>整理医院现状、建设目标、采购方式、建设内容和实施计划。</p><button class="secondary-btn" id="copyProposal">复制方案摘要</button></article>
             <article><span>预算申报</span><h2>配置参数与报价表</h2><p>保留报价方式、配置、数量、关键参数、参考价和待确认费用。</p><button class="secondary-btn" id="copyBudget">复制报价表</button></article>
@@ -352,6 +353,7 @@
     <div class="guide-rule"><b>红线</b><span>预算测算不等于正式报价；AI 临床使用不超出现行注册证与说明书范围。</span></div>
     <button class="primary-btn" id="startFromGuide">开始做一份方案</button>
   </dialog>
-  <script src="assets/app.js?v=20261116-market299"></script>
+  <div class="sol-lb no-print" id="solLightbox" aria-hidden="true" role="dialog" aria-label="图片放大预览"><button type="button" id="solLbClose" aria-label="关闭大图">×</button><img id="solLbImg" alt=""><p id="solLbCap"></p></div>
+  <script src="assets/app.js?v=20261214-opt1"></script>
 </body>
 </html>
