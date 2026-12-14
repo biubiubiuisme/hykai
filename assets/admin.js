@@ -44,27 +44,48 @@ const events=[
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 function badge(level){return level.includes('不足')||level.includes('关注')?'risk':level.includes('正常')?'warn':''}
+function globalFilterState(){
+  return {
+    q:($('#globalSearch')?.value||'').trim().toLowerCase(),
+    region:$('#globalRegion')?.value||'all'
+  };
+}
+function matchesRegion(regionText,selected){
+  return selected==='all'||String(regionText||'').includes(selected);
+}
 function renderRegions(){
-  $('#regionBars').innerHTML=regions.map(r=>`<div class="region-row"><b>${r.name}</b><div class="bar"><i style="width:${Math.max(r.rate,1.2)}%"></i></div><span>${r.signed}/${r.task}</span><small>缺口 ${r.gap}</small></div>`).join('');
+  const {region}=globalFilterState();
+  const rows=region==='all'?regions:regions.filter(r=>r.name===region);
+  $('#regionBars').innerHTML=rows.map(r=>`<div class="region-row"><b>${r.name}</b><div class="bar"><i style="width:${Math.max(r.rate,1.2)}%"></i></div><span>${r.signed}/${r.task}</span><small>缺口 ${r.gap}</small></div>`).join('');
 }
 function renderSales(){
-  $('#overviewSales').innerHTML=sales.slice(0,5).map(s=>`<tr><td class="name-cell"><b>${s.name}</b><small>最近登录：今天</small></td><td>${s.region}</td><td><span class="metric-strong">${s.days}</span> 天</td><td>${s.newPlan} 新建 / ${s.update} 更新</td><td>${s.demo} 次</td><td>${s.next} 家</td><td>${s.result}</td><td><div class="score"><b>${s.score}</b><span class="score-track"><i style="width:${s.score}%"></i></span></div></td></tr>`).join('');
-  $('#salesRows').innerHTML=sales.map(s=>`<tr><td class="name-cell"><b>${s.name}</b><small>${s.days}个活跃日</small></td><td>${s.region}</td><td>${s.login}次</td><td>${s.newPlan} / ${s.update}</td><td>${s.demo}次</td><td>${s.next}家</td><td>${s.stage}项</td><td><div class="score"><b>${s.score}</b><span class="score-track"><i style="width:${s.score}%"></i></span></div></td><td><span class="pill ${badge(s.level)}">${s.level}</span></td></tr>`).join('');
+  const {q,region}=globalFilterState();
+  const rows=sales.filter(s=>matchesRegion(s.region,region)&&(!q||`${s.name}${s.region}${s.result}${s.level}`.toLowerCase().includes(q)));
+  $('#overviewSales').innerHTML=rows.length?rows.slice(0,5).map(s=>`<tr><td class="name-cell"><b>${s.name}</b><small>最近登录：今天</small></td><td>${s.region}</td><td><span class="metric-strong">${s.days}</span> 天</td><td>${s.newPlan} 新建 / ${s.update} 更新</td><td>${s.demo} 次</td><td>${s.next} 家</td><td>${s.result}</td><td><div class="score"><b>${s.score}</b><span class="score-track"><i style="width:${s.score}%"></i></span></div></td></tr>`).join(''):'<tr><td colspan="8" style="text-align:center;color:#667984">没有符合当前筛选条件的人员记录。</td></tr>';
+  $('#salesRows').innerHTML=rows.length?rows.map(s=>`<tr><td class="name-cell"><b>${s.name}</b><small>${s.days}个活跃日</small></td><td>${s.region}</td><td>${s.login}次</td><td>${s.newPlan} / ${s.update}</td><td>${s.demo}次</td><td>${s.next}家</td><td>${s.stage}项</td><td><div class="score"><b>${s.score}</b><span class="score-track"><i style="width:${s.score}%"></i></span></div></td><td><span class="pill ${badge(s.level)}">${s.level}</span></td></tr>`).join(''):'<tr><td colspan="9" style="text-align:center;color:#667984">没有符合当前筛选条件的人员记录。</td></tr>';
 }
 function filteredHospitals(){
   const q=($('#hospitalSearch').value||'').trim().toLowerCase();
   const status=$('#hospitalStatus').value;
-  const globalQ=($('#globalSearch').value||'').trim().toLowerCase();
-  const region=$('#globalRegion').value;
-  return hospitals.filter(h=>(status==='all'||h.status===status)&&(region==='all'||h.region===region)&&(!q||`${h.name}${h.owner}${h.place}`.toLowerCase().includes(q))&&(!globalQ||`${h.name}${h.owner}${h.place}`.toLowerCase().includes(globalQ)));
+  const {q:globalQ,region}=globalFilterState();
+  return hospitals.filter(h=>(status==='all'||h.status===status)&&(region==='all'||h.region===region)&&(!q||`${h.name}${h.owner}${h.place}`.toLowerCase().includes(q))&&(!globalQ||`${h.name}${h.owner}${h.place}${h.region}`.toLowerCase().includes(globalQ)));
 }
 function renderHospitals(){
   const rows=filteredHospitals();
-  $('#hospitalGrid').innerHTML=rows.length?rows.map((h,i)=>`<button class="hospital-card" data-hospital="${h.name}"><div class="hospital-card-head"><div><h3>${h.name}</h3><p>${h.place} · ${h.owner}</p></div><span class="pill ${h.status==='trial'?'warn':''}">${h.statusLabel}</span></div><div class="hospital-meta"><span>方案版本<b>${h.versions}</b></span><span>客户浏览<b>${h.views}</b></span><span>最近动作<b>${h.last}</b></span></div><div class="hospital-foot"><span>${h.result}</span><b>${h.risk} →</b></div></button>`).join(''):'<div class="empty">没有符合当前条件的医院。</div>';
+  $('#hospitalGrid').innerHTML=rows.length?rows.map(h=>`<button class="hospital-card" data-hospital="${h.name}"><div class="hospital-card-head"><div><h3>${h.name}</h3><p>${h.place} · ${h.owner}</p></div><span class="pill ${h.status==='trial'?'warn':''}">${h.statusLabel}</span></div><div class="hospital-meta"><span>方案版本<b>${h.versions}</b></span><span>客户浏览<b>${h.views}</b></span><span>最近动作<b>${h.last}</b></span></div><div class="hospital-foot"><span>${h.result}</span><b>${h.risk} →</b></div></button>`).join(''):'<div class="empty">没有符合当前条件的医院。</div>';
+}
+function eventRegionFor(e){
+  const hosp=hospitals.find(h=>h.name===e[2]);
+  if(hosp)return hosp.region;
+  const person=sales.find(s=>s.name===e[1]);
+  return person?person.region:'';
 }
 function renderEvents(){
-  $('#eventRows').innerHTML=events.map(e=>`<tr><td>${e[0]}</td><td class="name-cell"><b>${e[1]}</b></td><td>${e[2]}</td><td><span class="pill">${e[3]}</span></td><td>${e[4]}</td><td>${e[5]}</td><td class="metric-strong">${e[6]}</td></tr>`).join('');
+  const {q,region}=globalFilterState();
+  const rows=events.filter(e=>matchesRegion(eventRegionFor(e),region)&&(!q||e.join(' ').toLowerCase().includes(q)));
+  $('#eventRows').innerHTML=rows.length?rows.map(e=>`<tr><td>${e[0]}</td><td class="name-cell"><b>${e[1]}</b></td><td>${e[2]}</td><td><span class="pill">${e[3]}</span></td><td>${e[4]}</td><td>${e[5]}</td><td class="metric-strong">${e[6]}</td></tr>`).join(''):'<tr><td colspan="7" style="text-align:center;color:#667984">没有符合当前筛选条件的操作记录。</td></tr>';
 }
+function renderAll(){renderRegions();renderSales();renderHospitals();renderEvents()}
 function showScreen(name){
   $$('.screen').forEach(x=>x.classList.toggle('active',x.id===`screen-${name}`));
   $$('.side-nav button').forEach(x=>x.classList.toggle('active',x.dataset.screen===name));
@@ -73,7 +94,8 @@ function showScreen(name){
 }
 function openHospital(name){
   const h=hospitals.find(x=>x.name===name);if(!h)return;
-  $('#drawerContent').innerHTML=`<div class="eyebrow">HOSPITAL TIMELINE</div><h2>${h.name}</h2><div class="drawer-sub">${h.place} · ${h.region} · 负责人 ${h.owner}</div><div class="drawer-kpis"><div><span>经营状态</span><b>${h.statusLabel}</b></div><div><span>方案版本</span><b>${h.versions}个</b></div><div><span>客户浏览</span><b>${h.views}次</b></div></div><div class="demo-flag"><i></i>方案与浏览记录为模拟数据</div><div class="timeline-list"><div class="event"><time>2026-11-05</time><b>${h.risk}</b><span>根据《智慧病理业务管理表20261105.xlsx》列入提醒。</span></div><div class="event"><time>2026-11-05</time><b>业务状态同步</b><span>${h.result}；业务表使用量记录：${h.usage}。</span></div><div class="event"><time>模拟</time><b>销售更新医院方案</b><span>版本 V${h.versions}：调整预算模块并补充下一步计划。</span></div><div class="event"><time>模拟</time><b>客户打开演示链接</b><span>浏览整体方案、建议配置和预算摘要。</span></div></div><div class="drawer-actions"><a class="primary" href="index.html" style="text-decoration:none">编辑医院方案</a><button class="secondary" id="drawerDismiss">标记已查看</button></div>`;
+  const safeName=h.name.replace(/'/g,"\\'");
+  $('#drawerContent').innerHTML=`<div class="eyebrow">HOSPITAL TIMELINE</div><h2>${h.name}</h2><div class="drawer-sub">${h.place} · ${h.region} · 负责人 ${h.owner}</div><div class="drawer-kpis"><div><span>经营状态</span><b>${h.statusLabel}</b></div><div><span>方案版本</span><b>${h.versions}个</b></div><div><span>客户浏览</span><b>${h.views}次</b></div></div><div class="demo-flag"><i></i>方案与浏览记录为模拟数据</div><div class="timeline-list"><div class="event"><time>2026-11-05</time><b>${h.risk}</b><span>根据《智慧病理业务管理表20261105.xlsx》列入提醒。</span></div><div class="event"><time>2026-11-05</time><b>业务状态同步</b><span>${h.result}；业务表使用量记录：${h.usage}。</span></div><div class="event"><time>模拟</time><b>销售更新医院方案</b><span>版本 V${h.versions}：调整预算模块并补充下一步计划。</span></div><div class="event"><time>模拟</time><b>客户打开演示链接</b><span>浏览整体方案、建议配置和预算摘要。</span></div></div><div class="drawer-actions"><a class="primary" href="index.html#sales" onclick="if(parent!==window){parent.postMessage({type:'hykai:navigate',portal:'sales',salesView:'project',hospital:'${safeName}'},'*');return false}" style="text-decoration:none">编辑医院方案</a><button class="secondary" id="drawerDismiss">标记已查看</button></div>`;
   $('#drawerMask').classList.add('open');
 }
 document.addEventListener('click',e=>{
@@ -89,7 +111,13 @@ document.addEventListener('click',e=>{
   }
   if(e.target.id==='drawerClose'||e.target.id==='drawerMask'||e.target.id==='drawerDismiss')$('#drawerMask').classList.remove('open');
 });
-$('#hospitalSearch').addEventListener('input',renderHospitals);$('#hospitalStatus').addEventListener('change',renderHospitals);$('#globalSearch').addEventListener('input',renderHospitals);$('#globalRegion').addEventListener('change',renderHospitals);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('#drawerMask').classList.contains('open'))$('#drawerMask').classList.remove('open');
+});
+$('#hospitalSearch').addEventListener('input',renderHospitals);
+$('#hospitalStatus').addEventListener('change',renderHospitals);
+$('#globalSearch').addEventListener('input',renderAll);
+$('#globalRegion').addEventListener('change',renderAll);
 $('#explainScore').addEventListener('click',()=>{const y=$('#scoreDefinition').getBoundingClientRect().top+window.scrollY-120;window.scrollTo({top:y,behavior:'smooth'});$('#scoreDefinition').animate([{background:'#fff3d9'},{background:'#eaf4f1'}],{duration:1000})});
 $$('[data-setting]').forEach(setting=>{try{const saved=localStorage.getItem(`hykai-setting-${setting.dataset.setting}`);if(saved!==null){const active=saved==='1';setting.classList.toggle('active',active);setting.setAttribute('aria-pressed',String(active))}}catch{}});
-renderRegions();renderSales();renderHospitals();renderEvents();
+renderAll();
