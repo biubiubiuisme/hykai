@@ -318,8 +318,8 @@ function auditConfiguration(){
   if(q('huawei130')&&!q('huawei_maintenance'))checks.push({level:'warn',title:'国产算力年度维护尚未列入',detail:'购买后年度维护费为成交价的10%，五年测算建议列入后续4年维护'});
   if(q('huawei_maintenance')&&!q('huawei130'))checks.push({level:'fail',title:'年度维护缺少对应设备',detail:'国产算力年度维护只能与国产算力智慧病理基座配套选择'});
   const structuredAddons=q('structured_template')+q('structured_data')+q('structured_analysis');
-  if(structuredAddons&&!q('structured'))checks.push({level:'fail',title:'结构化报告配套项缺少基础平台',detail:'诊断模板、数据平台和诊断分析中心必须与15万元基础平台配套'});
-  if(q('structured')&&!q('structured_template'))checks.push({level:'warn',title:'结构化报告尚未选择诊断模板',detail:'基础平台15万元，诊断模板按5万元/个另计；请填写实际模板数量'});
+  if(structuredAddons&&!q('structured'))checks.push({level:'fail',title:'结构化报告配套项缺少基础平台',detail:'诊断模板、数据平台和诊断分析中心必须与13万元基础平台配套'});
+  if(q('structured')&&!q('structured_template'))checks.push({level:'warn',title:'结构化报告尚未选择诊断模板',detail:'基础平台13万元，诊断模板按5万元/个另计；请填写实际模板数量'});
   if(q('teaching_local')&&q('teaching_cloud'))checks.push({level:'fail',title:'教学平台部署方式重复',detail:'本地部署与云端基础版应择一报价'});
   if(q('teaching_seat')&&!q('teaching_cloud'))checks.push({level:'fail',title:'教学平台超额用户缺少云端基础版',detail:'超过30人的增量用户只能与10万元/年的云端基础版配套'});
   const unregistered=t.items.filter(x=>x.certified===false);
@@ -405,7 +405,7 @@ function catalogFallbackVisual(x){
 function catalogMedia(x){
   if(!x.image)return catalogFallbackVisual(x);
   const label=x.group==='数字化采集设备'?'设备资料图':'系统界面';
-  return `<div class="catalog-image-wrap"><img class="catalog-image" data-catalog-id="${x.id}" src="${x.image}" alt="${x.name}" loading="lazy"><span>${label}</span></div>`;
+  return `<div class="catalog-image-wrap"><img class="catalog-image" data-catalog-id="${x.id}" src="${x.image}" alt="${x.name}" loading="lazy" decoding="async"><span>${label}</span></div>`;
 }
 function renderCatalogCards(){
   $('#catalogCards').innerHTML=catalog.map(x=>`<article class="catalog-card with-visual"><div class="catalog-media">${catalogMedia(x)}</div><div class="catalog-card-head"><div><h3>${x.name}</h3><small>${x.model}</small></div><span class="${priceMeta(x).css}">${x.status==='pending'?'价格待确认':priceMeta(x).label+' '+money(x.price)+' 万元'}</span></div><div class="spec-list"><div class="spec-line"><b>计量单位</b><span>${x.unit}</span></div><div class="spec-line"><b>关键参数</b><span>${x.spec}</span></div>${x.market?`<div class="spec-line internal-only"><b>五年成交参考</b><span>${x.market}</span></div>`:''}</div><footer class="internal-only">来源与边界：${x.source}</footer></article>`).join('');
@@ -549,12 +549,34 @@ function loadPricingDraft(){try{const d=JSON.parse(localStorage.getItem('hykai-s
 function loadDraft(){try{const d=JSON.parse(localStorage.getItem('hykai-sales-draft'));if(!d)return;const validIds=new Set(catalog.map(x=>x.id));state.selected=Object.fromEntries(Object.entries(d.selected||{}).filter(([id])=>validIds.has(id)).map(([id,qty])=>[id,normalizeQty(id,qty)]));if(d.catalogVersion===CATALOG_VERSION)state.prices={...state.prices,...(d.prices||{})};const p=d.project||{};if(p.hospital&&p.hospital!=='××医院')$('#hospitalName').value=p.hospital;if(p.name)$('#projectName').value=p.name;if(p.type)$('#projectType').value=p.type;if(p.year)$('#budgetYear').value=p.year;if(p.cap!==undefined)$('#budgetCap').value=p.cap;if(p.daily)$('#dailySlides').value=p.daily;if(p.sites)$('#siteCount').value=p.sites;if(p.deploy)$('#deployMode').value=p.deploy;if(p.data)$('#dataPolicy').value=p.data;if(p.owner)$('#salesOwner').value=p.owner;const pr=d.projectRecord||{};if(pr.hospital!==undefined)$('#projectHospital').value=pr.hospital;if(pr.title)$('#projectTitle').value=pr.title;if(pr.level)$('#hospitalLevel').value=pr.level;if(pr.scene)$('#projectScene').value=pr.scene;if(pr.daily!==undefined)$('#projectDaily').value=pr.daily;if(pr.sites)$('#projectSites').value=pr.sites;if(pr.cap!==undefined)$('#projectCap').value=pr.cap;if(pr.year)$('#projectYear').value=pr.year;if(pr.deploy)$('#projectDeploy').value=pr.deploy;if(pr.data)$('#projectData').value=pr.data;if(pr.owner!==undefined)$('#projectOwner').value=pr.owner;if(pr.goal)$('#projectGoal').value=pr.goal;if(pr.annualCases!==undefined)$('#projectAnnualCases').value=pr.annualCases;if(pr.annualSlides!==undefined)$('#projectAnnualSlides').value=pr.annualSlides;if(pr.doctors!==undefined)$('#projectDoctors').value=pr.doctors;if(pr.currentSystem)$('#projectCurrentSystem').value=pr.currentSystem;if(pr.currentScanner!==undefined)$('#projectCurrentScanner').value=pr.currentScanner;if(pr.tat!==undefined)$('#projectTat').value=pr.tat;if(pr.referralCost!==undefined)$('#projectReferralCost').value=pr.referralCost;const a=d.assessment||{};if(a.mode)state.assessmentMode=a.mode;if(a.reportTemplate&&['auto',...Object.keys(reportTemplates)].includes(a.reportTemplate))state.reportTemplate=a.reportTemplate;if(Array.isArray(a.answers))state.answers=a.answers;if(a.evidence)state.evidence={...state.evidence,...a.evidence};if(a.includeFrontier!==undefined)$('#includeFrontier').checked=a.includeFrontier;if(a.scenario)state.scenario=a.scenario;if(a.roiSources)state.roiSources={...state.roiSources,...a.roiSources};if(a.recommendation)state.recommendation={...state.recommendation,...a.recommendation};const r=a.roi||{};if(r.revenue!==undefined)$('#roiRevenue').value=r.revenue;if(r.referral!==undefined)$('#roiReferral').value=r.referral;if(r.labor!==undefined)$('#roiLabor').value=r.labor;if(r.infra!==undefined)$('#roiInfra').value=r.infra;if(r.annualCost!==undefined)$('#roiAnnualCost').value=r.annualCost;if(r.growth!==undefined)$('#roiGrowth').value=r.growth;$$('[data-roi-source]').forEach(x=>x.value=state.roiSources[x.dataset.roiSource]||'待确认');toast(d.catalogVersion===CATALOG_VERSION?'已恢复上次保存的项目档案与方案草稿':'产品价格已更新为2026-11-16综合指导价口径，旧草稿仅恢复仍有效的配置')}catch{}}
 function loadReportSupplementDraft(){try{const d=JSON.parse(localStorage.getItem('hykai-sales-draft')),pr=d&&d.projectRecord||{};const values={projectPeakSlides:pr.peakSlides,projectTechnicians:pr.technicians,projectAnnualConsults:pr.annualConsults,projectRetentionYears:pr.retentionYears,projectInterfaces:pr.interfaces,projectEnvironment:pr.environment,projectBudgetSource:pr.budgetSource,projectProcurement:pr.procurement,projectLeadDept:pr.leadDept,projectStartDate:pr.startDate};Object.entries(values).forEach(([id,value])=>{if(value!==undefined&&value!==null)$('#'+id).value=value})}catch{}}
 loadDraft();loadReportSupplementDraft();if(!Object.keys(state.selected).length)state.selected={...presets.baseline};state.quoteMode=Object.keys(state.selected).some(id=>id.startsWith('package'))?'package':'combination';if(!$('#projectHospital').value&&$('#hospitalName').value)syncProjectToAssessment();else syncProjectFileToAll();renderAssessmentInputs();$$('[data-assessment-mode]').forEach(x=>x.classList.toggle('active',x.dataset.assessmentMode===state.assessmentMode));renderQuoteMode();renderCatalog();renderCatalogCards();updateAll();updateProjectDashboard();
-window.addEventListener('message',e=>{if(e.data&&e.data.salesView)showView(e.data.salesView)});
+window.addEventListener('message',e=>{
+  if(!e.data)return;
+  if(e.data.hospital){
+    const h=String(e.data.hospital).trim();
+    if(h){
+      $('#projectHospital').value=h;$('#hospitalName').value=h;$('#assessmentHospital').value=h;
+      syncProjectFileToAll();updateAll();updateProjectDashboard();saveIntegratedDraft(true);
+      toast('已载入医院：'+h);
+    }
+  }
+  if(e.data.salesView)showView(e.data.salesView);
+});
 if(new URLSearchParams(location.search).get('clientCalc')==='1'){
   state.clientMode=true;
   document.body.classList.add('client-mode','client-calculator');
   $('#modeToggle').textContent='返回客户演示厅';
-  $('#modeToggle').onclick=e=>{e.preventDefault();e.stopImmediatePropagation();if(window.parent!==window)window.parent.postMessage({type:'hykai:navigate',portal:'public'},'*');else window.location.href='客户演示厅.html'};
+  $('#modeToggle').onclick=e=>{e.preventDefault();e.stopImmediatePropagation();if(window.parent!==window)window.parent.postMessage({type:'hykai:navigate',portal:'public'},'*');else window.location.href='index.html#public'};
   showView('calculator');
 }
+(()=>{
+  const lb=$('#solLightbox'),lbImg=$('#solLbImg'),lbCap=$('#solLbCap');
+  if(!lb)return;
+  const close=()=>{lb.classList.remove('open');lb.setAttribute('aria-hidden','true');lbImg.removeAttribute('src')};
+  document.addEventListener('click',e=>{
+    const img=e.target.closest('.catalog-image,.report-gallery img');
+    if(img&&img.src){lbImg.src=img.src;lbImg.alt=img.alt||'';lbCap.textContent=img.alt||'';lb.classList.add('open');lb.setAttribute('aria-hidden','false');return}
+    if(e.target===lb||e.target.id==='solLbClose')close();
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))close()});
+})();
 document.addEventListener('DOMContentLoaded',()=>{loadPricingDraft();updateAll()});
