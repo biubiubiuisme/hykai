@@ -1,3 +1,8 @@
+(()=>{
+  try{
+    const session=JSON.parse(localStorage.getItem('hykai_access_v3')||'null');
+    if(!session||session.granted!==true)return;
+  }catch(_){return}
 const portalTabs=[...document.querySelectorAll('.portal-tab')];
 const portalFrames=[...document.querySelectorAll('.portal-frame')];
 const loading=document.querySelector('#portalLoading');
@@ -70,3 +75,4 @@ window.addEventListener('message',event=>{
     if(frame.dataset.ready==='1')setTimeout(send,80);else frame.addEventListener('load',send,{once:true});
   }
 });
+})();
