@@ -2,36 +2,49 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>HYKAI · 客户展示与医院方案工具</title>
   <meta name="description" content="HYKAI智慧病理客户展示、医院方案、可行性报告和销售管理平台。经营数据截至2026-11-05。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HYKAI · 智慧病理客户展示与医院方案平台">
+  <meta property="og:description" content="设备+系统+AI+服务四位一体方案展示、医院预算测算与可行性报告生成工具。">
+  <meta property="og:url" content="https://hykai.vip/">
+  <meta property="og:image" content="https://hykai.vip/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d817c'/%3E%3Ctext x='32' y='45' font-family='PingFang SC,Microsoft YaHei,sans-serif' font-size='36' font-weight='700' fill='%23fff' text-anchor='middle'%3E华%3C/text%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('access-pending')</script>
-  <link rel="stylesheet" href="assets/access-control.css">
-  <script src="assets/access-control.js?v=20261019-performance" defer></script>
-  <link rel="stylesheet" href="assets/portal.css">
-  <link rel="prefetch" href="public.html?embed=1&amp;v=20261105-business-sync">
+  <link rel="stylesheet" href="assets/access-control.css?v=20261214-opt1">
+  <script src="assets/access-control.js?v=20261214-opt1" defer></script>
+  <link rel="stylesheet" href="assets/portal.css?v=20261214-opt1">
+  <link rel="prefetch" href="public.html?embed=1&amp;v=20261214-opt1">
 </head>
 <body>
   <!-- 线上融合版：客户展示、医院方案与销售管理采用同一门户，后台账号权限仍待正式开发。 -->
   <div class="portal">
     <header class="portal-header">
       <a class="portal-brand" href="#public"><img src="assets/public-logo.png" alt="华银康集团"><span class="brand-line"></span><span><b>HYKAI</b><span>智慧病理客户展示与方案工具</span></span></a>
-      <nav class="portal-nav" aria-label="统一门户导航">
-        <button class="portal-tab public active" data-portal="public"><i>公开</i>客户展示</button>
-        <button class="portal-tab" data-portal="sales"><i>销售</i>医院方案</button>
-        <button class="portal-tab" data-portal="admin"><i>内部</i>销售管理</button>
+      <nav class="portal-nav" role="tablist" aria-label="统一门户导航">
+        <button class="portal-tab public active" type="button" role="tab" aria-selected="true" data-portal="public"><i>公开</i>客户展示</button>
+        <button class="portal-tab" type="button" role="tab" aria-selected="false" data-portal="sales"><i>销售</i>医院方案</button>
+        <button class="portal-tab" type="button" role="tab" aria-selected="false" data-portal="admin"><i>内部</i>销售管理</button>
       </nav>
-      <div class="portal-account"><span class="prototype">功能演示版</span><div class="account-copy"><b>销售工作台</b><span>账号权限待接入</span></div><span class="avatar">华</span></div>
+      <div class="portal-account">
+        <span class="prototype">内部原型</span>
+        <div class="account-copy"><b>销售工作台</b><span>已授权访问</span></div>
+        <span class="avatar" aria-hidden="true">华</span>
+        <button type="button" class="portal-signout" id="portalSignout" aria-label="退出访问">退出</button>
+      </div>
     </header>
     <main class="portal-main">
-      <div class="portal-context"><span>当前空间</span><b id="contextTitle">对外客户展示</b></div>
       <div class="loading" id="portalLoading"><div><b>HYKAI</b><span>正在打开页面</span></div></div>
-      <iframe class="portal-frame active" data-frame="public" title="客户展示" data-src="public.html?embed=1&amp;v=20261105-business-sync"></iframe>
-      <iframe class="portal-frame" data-frame="sales" title="医院方案工具" data-src="solution.html?embed=1&amp;v=20261030-1"></iframe>
-      <iframe class="portal-frame" data-frame="admin" title="销售管理" data-src="admin.html?embed=1&amp;v=20261105-business-sync"></iframe>
+      <iframe class="portal-frame active" data-frame="public" title="客户展示" data-src="public.html?embed=1&amp;v=20261214-opt1"></iframe>
+      <iframe class="portal-frame" data-frame="sales" title="医院方案工具" data-src="solution.html?embed=1&amp;v=20261214-opt1"></iframe>
+      <iframe class="portal-frame" data-frame="admin" title="销售管理" data-src="admin.html?embed=1&amp;v=20261214-opt1"></iframe>
     </main>
   </div>
-  <script src="assets/portal.js"></script>
+  <script src="assets/portal.js?v=20261214-opt1"></script>
 </body>
 </html>
