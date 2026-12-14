@@ -6,10 +6,11 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>HYKAI · 销售管理</title>
   <meta name="description" content="HYKAI销售工作量、医院方案与周会经营数据管理原型。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d817c'/%3E%3Ctext x='32' y='45' font-family='PingFang SC,Microsoft YaHei,sans-serif' font-size='36' font-weight='700' fill='%23fff' text-anchor='middle'%3E华%3C/text%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('access-pending')</script>
-  <link rel="stylesheet" href="assets/access-control.css">
-  <script src="assets/access-control.js?v=20261019-performance" defer></script>
-  <link rel="stylesheet" href="assets/admin.css?v=20261030-customerfusion">
+  <link rel="stylesheet" href="assets/access-control.css?v=20261214-opt1">
+  <script src="assets/access-control.js?v=20261214-opt1" defer></script>
+  <link rel="stylesheet" href="assets/admin.css?v=20261214-opt1">
 </head>
 <body>
   <div class="admin-shell">
@@ -64,7 +65,7 @@
       </section>
 
       <section class="screen" id="screen-hospitals">
-        <div class="page-head"><div><div class="eyebrow">HOSPITAL DOSSIER</div><h1>医院项目样例档案</h1><p>业务状态已按2026-11-05表格核对；方案版本、客户浏览和登录次数仍为原型模拟数据。</p></div><a class="primary" href="index.html" style="text-decoration:none">新建医院方案</a></div>
+        <div class="page-head"><div><div class="eyebrow">HOSPITAL DOSSIER</div><h1>医院项目样例档案</h1><p>业务状态已按2026-11-05表格核对；方案版本、客户浏览和登录次数仍为原型模拟数据。</p></div><a class="primary" href="index.html#sales" onclick="if(parent!==window){parent.postMessage({type:'hykai:navigate',portal:'sales',salesView:'project'},'*');return false}" style="text-decoration:none">新建医院方案</a></div>
         <div class="hospital-tools"><input class="search" id="hospitalSearch" placeholder="搜索医院、负责人或城市"><select class="filter" id="hospitalStatus"><option value="all">全部状态</option><option value="trial">试用客户</option><option value="signed">签约客户</option></select></div>
         <div class="hospital-grid" id="hospitalGrid"></div>
       </section>
@@ -83,6 +84,6 @@
   </div>
 
   <div class="drawer-mask" id="drawerMask"><aside class="drawer"><button class="drawer-close" id="drawerClose" aria-label="关闭">×</button><div id="drawerContent"></div></aside></div>
-  <script src="assets/admin.js?v=20261105-business-sync"></script>
+  <script src="assets/admin.js?v=20261214-opt1"></script>
 </body>
 </html>
