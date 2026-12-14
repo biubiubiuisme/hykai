@@ -1,11 +1,11 @@
 if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('portal-embedded');
 const regions=[
-  {name:'华东',task:40,signed:20,gap:20,rate:50.0},
-  {name:'华北',task:46,signed:7,gap:39,rate:15.2},
-  {name:'华南三省',task:43,signed:6,gap:37,rate:14.0},
+  {name:'华东',task:40,signed:21,gap:19,rate:52.5},
+  {name:'华北',task:46,signed:8,gap:38,rate:17.4},
+  {name:'华南三省',task:43,signed:8,gap:35,rate:18.6},
   {name:'华中',task:39,signed:5,gap:34,rate:12.8},
   {name:'华西',task:40,signed:4,gap:36,rate:10.0},
-  {name:'广东经营区',task:48,signed:2,gap:46,rate:4.2}
+  {name:'广东经营区',task:48,signed:5,gap:43,rate:10.4}
 ];
 
 const sales=[
@@ -28,7 +28,9 @@ const hospitals=[
   {name:'福州市中医院',status:'signed',statusLabel:'签约客户',owner:'陈宏桦',region:'华南三省',place:'福建 · 福州',usage:'—',latest:'—',result:'100万 · 交付完成',versions:4,views:8,last:'9月23日',risk:'进入运营跟踪'},
   {name:'连云港市第一人民医院',status:'signed',statusLabel:'签约客户',owner:'徐旭昶',region:'华东',place:'江苏 · 连云港',usage:'—',latest:'—',result:'30万 · 交付完成',versions:3,views:7,last:'9月21日',risk:'复核服务范围'},
   {name:'张家港第三人民医院',status:'signed',statusLabel:'签约客户',owner:'徐旭昶',region:'华东',place:'江苏 · 张家港',usage:'—',latest:'—',result:'120万 · 交付完成',versions:6,views:13,last:'9月26日',risk:'进入运营跟踪'},
-  {name:'贵州医科大学附属医院',status:'signed',statusLabel:'签约客户',owner:'祁勇',region:'华西',place:'贵州 · 贵阳',usage:'—',latest:'—',result:'83万 · 交付完成',versions:4,views:10,last:'9月24日',risk:'复核周会省份口径'}
+  {name:'贵州医科大学附属医院',status:'signed',statusLabel:'签约客户',owner:'祁勇',region:'华西',place:'贵州 · 贵阳',usage:'—',latest:'—',result:'83万 · 交付完成',versions:4,views:10,last:'9月24日',risk:'复核周会省份口径'},
+  {name:'东莞康华医院',status:'signed',statusLabel:'签约客户',owner:'温文群',region:'广东经营区',place:'广东 · 东莞',usage:'1,700+例（试用）',latest:'—',result:'60万 · 试转签交付中',versions:3,views:7,last:'11月5日',risk:'完成存储补充部署'},
+  {name:'南京医科大学附属第四医院',status:'signed',statusLabel:'签约客户',owner:'徐旭昶',region:'华东',place:'江苏 · 南京',usage:'—',latest:'—',result:'140万 · 交付中',versions:4,views:9,last:'11月12日',risk:'补齐扫描仪与细胞学交付'}
 ];
 
 const events=[
@@ -95,7 +97,7 @@ function showScreen(name){
 function openHospital(name){
   const h=hospitals.find(x=>x.name===name);if(!h)return;
   const safeName=h.name.replace(/'/g,"\\'");
-  $('#drawerContent').innerHTML=`<div class="eyebrow">HOSPITAL TIMELINE</div><h2>${h.name}</h2><div class="drawer-sub">${h.place} · ${h.region} · 负责人 ${h.owner}</div><div class="drawer-kpis"><div><span>经营状态</span><b>${h.statusLabel}</b></div><div><span>方案版本</span><b>${h.versions}个</b></div><div><span>客户浏览</span><b>${h.views}次</b></div></div><div class="demo-flag"><i></i>方案与浏览记录为模拟数据</div><div class="timeline-list"><div class="event"><time>2026-11-05</time><b>${h.risk}</b><span>根据《智慧病理业务管理表20261105.xlsx》列入提醒。</span></div><div class="event"><time>2026-11-05</time><b>业务状态同步</b><span>${h.result}；业务表使用量记录：${h.usage}。</span></div><div class="event"><time>模拟</time><b>销售更新医院方案</b><span>版本 V${h.versions}：调整预算模块并补充下一步计划。</span></div><div class="event"><time>模拟</time><b>客户打开演示链接</b><span>浏览整体方案、建议配置和预算摘要。</span></div></div><div class="drawer-actions"><a class="primary" href="index.html#sales" onclick="if(parent!==window){parent.postMessage({type:'hykai:navigate',portal:'sales',salesView:'project',hospital:'${safeName}'},'*');return false}" style="text-decoration:none">编辑医院方案</a><button class="secondary" id="drawerDismiss">标记已查看</button></div>`;
+  $('#drawerContent').innerHTML=`<div class="eyebrow">HOSPITAL TIMELINE</div><h2>${h.name}</h2><div class="drawer-sub">${h.place} · ${h.region} · 负责人 ${h.owner}</div><div class="drawer-kpis"><div><span>经营状态</span><b>${h.statusLabel}</b></div><div><span>方案版本</span><b>${h.versions}个</b></div><div><span>客户浏览</span><b>${h.views}次</b></div></div><div class="demo-flag"><i></i>方案与浏览记录为模拟数据</div><div class="timeline-list"><div class="event"><time>2026-12-05</time><b>${h.risk}</b><span>根据《智慧病理业务管理表20261205.xlsx》列入提醒。</span></div><div class="event"><time>2026-12-05</time><b>业务状态同步</b><span>${h.result}；业务表使用量记录：${h.usage}。</span></div><div class="event"><time>模拟</time><b>销售更新医院方案</b><span>版本 V${h.versions}：调整预算模块并补充下一步计划。</span></div><div class="event"><time>模拟</time><b>客户打开演示链接</b><span>浏览整体方案、建议配置和预算摘要。</span></div></div><div class="drawer-actions"><a class="primary" href="index.html#sales" onclick="if(parent!==window){parent.postMessage({type:'hykai:navigate',portal:'sales',salesView:'project',hospital:'${safeName}'},'*');return false}" style="text-decoration:none">编辑医院方案</a><button class="secondary" id="drawerDismiss">标记已查看</button></div>`;
   $('#drawerMask').classList.add('open');
 }
 document.addEventListener('click',e=>{
